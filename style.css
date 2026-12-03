@@ -56,6 +56,7 @@ nav a:hover, nav a[aria-current] { color: var(--text); }
   transition: color .2s, background-color .2s, border-color .2s, transform .2s;
 }
 .cta:hover { border-color: #ad97ff77; background-color: #a58dfa17; transform: translateY(-2px); }
+.cta:disabled { opacity: .4; cursor: default; transform: none; }
 .cta span { color: #c0b1ff; }
 .header-cta { justify-self: end; border-radius: 999px; min-height: 36px; }
 .primary { background: var(--gradient); color: #090b19; border-color: transparent; }

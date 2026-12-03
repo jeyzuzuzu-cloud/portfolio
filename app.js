@@ -14,6 +14,8 @@ const playbackError = document.querySelector('#playback-error');
 const playable = projects.filter(project => project.playable);
 const categories = ['All', 'UGC', 'VSL', 'Podcast', 'Pixar 3D', 'Claymation', 'Commercial', 'Zack D Animation', 'AI Song'];
 const featuredCount = 9;
+const previousVideo = document.querySelector('#prev-video');
+const nextVideo = document.querySelector('#next-video');
 const sourcePortfolio = 'https://fusion-flow-creative.lovable.app/#portfolio';
 let category = 'All';
 let expanded = false;
@@ -80,11 +82,16 @@ function renderGallery() {
   empty.hidden = displayed.length !== 0;
 }
 
+function currentPlaylist() {
+  return category === 'All' ? playable : playable.filter(project => project.category === category);
+}
+
 function showProject(project, autoplay = false) {
   current = project;
   playerTitle.textContent = project.title;
   playerCategory.textContent = project.category;
   playerDescription.textContent = project.description;
+  previousVideo.disabled = nextVideo.disabled = currentPlaylist().length < 2;
   playbackError.hidden = true;
   video.src = `./assets/videos/${project.id}.mp4`;
   video.poster = `./assets/posters/${project.id}.webp`;
@@ -130,9 +137,9 @@ dialog.addEventListener('close', () => {
 video.addEventListener('error', () => {
   if (current) playbackError.hidden = false;
 });
-for (const [id, step] of [['#prev-video', -1], ['#next-video', 1]]) {
-  document.querySelector(id).addEventListener('click', () => {
-    const list = category === 'All' ? playable : playable.filter(project => project.category === category);
+for (const [button, step] of [[previousVideo, -1], [nextVideo, 1]]) {
+  button.addEventListener('click', () => {
+    const list = currentPlaylist();
     const index = list.indexOf(current);
     showProject(list[(index + step + list.length) % list.length], true);
   });
